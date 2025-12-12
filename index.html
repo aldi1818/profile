@@ -1,0 +1,103 @@
+]<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BUAT PACAR KESAYANGAN AKU</title>
+  <style>
+    :root{--bg:#fff7fb;--card:#ffffff;--accent:#ff6b9a;--muted:#7a6b7a}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(135deg,var(--bg),#fff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:var(--card);width:100%;max-width:520px;padding:28px;border-radius:16px;box-shadow:0 8px 30px rgba(101,63,100,0.09);text-align:center;position:relative}
+    h1{margin:0 0 10px;font-size:22px;color:#3a2140}
+    p.lead{margin:0 0 20px;color:var(--muted)}
+    .girlfriend{font-size:64px;line-height:1;margin-bottom:14px}
+    .bubble{display:inline-block;background:#fff0f4;border:1px solid rgba(255,107,154,0.12);padding:12px 16px;border-radius:12px;margin-bottom:18px;color:#402338}
+    button{background:var(--accent);border:0;color:white;padding:12px 18px;border-radius:10px;font-weight:600;cursor:pointer;font-size:16px}
+    button:active{transform:translateY(1px)}
+    .msg{margin-top:18px;font-size:18px;color:#4a2b3b;min-height:56px;display:flex;align-items:center;justify-content:center;padding:8px}
+    .small{font-size:13px;color:var(--muted);margin-top:10px}
+    /* confetti */
+    .confetti-piece{position:absolute;width:10px;height:14px;opacity:0.9;transform:rotate(10deg);border-radius:2px}
+    @keyframes fall{0%{transform:translateY(-20vh) rotate(0deg);opacity:1}100%{transform:translateY(120vh) rotate(360deg);opacity:0}}
+    /* cute pulse */
+    .heart{display:inline-block;transform-origin:center center;animation:pulse 1.6s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+    /* responsive */
+    @media (max-width:400px){.card{padding:18px}.girlfriend{font-size:48px}}
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="girlfriend" aria-hidden>💃💕</div>
+    <h1>BUAT CALLISTA KESAYANGAN </h1>
+    <p class="lead">hihi iseng iseng buat ginian buat KAMU.</p>
+
+    <div class="bubble" id="bubble">JANGAN SALTING</div>
+
+    <button id="generate">pencet ini sayang</button>
+
+    <div class="msg" id="message">DI PENCET DULU KK YANG DI SEBELAH KANAN.</div>
+
+    <div class="small">JANGAN DI BULLY AKU MASI COBA COBA BUATNYAA hihi 💌</div>
+  </div>
+
+  <script>
+    const messages = [
+      "Kamu itu spesial — kayak WiFi gratis yang sinyalnya kuat tiap kali aku butuh pelukan.",
+      "Kamu lucu banget, bahkan emoji pun iri sama ekspresimu 😄.",
+      "Kalau senyum kamu itu matahari, aku rela jadi jamur yang nggak suka siang-siang — tetap di bawah sinarmu.",
+      "Kamu bikin aku lupa kata sandi. Padahal sebelumnya aku selalu ingat: CINTA-KAMU-123.",
+      "Kamu pinter, sabar, dan selalu bikin popcorn perasaan tiap kali kamu lewat.",
+      "Aku suka caramu tertawa; itu lagu favorit yang tak pernah membosankan.",
+      "Kamu itu kombinasi sempurna antara manis, nyeleneh, dan bikin nagih—kayak kue basah enak.",
+      "Bersamamu, hari yang biasa bisa jadi adegan drama romantis lengkap sound effect: haha, aww, dan pelukan.",
+      "Kalau kata orang cantik itu relatif, kamu itu absolut — nggak bisa ditawar-tawar.",
+      "Kamu punya bakat: mampu mengubah aku dari orang serius jadi badut yang ngikutin jokes-mu.",
+      "Di kamus hatiku, namamu selalu di samping kata 'terbaik'.", 
+      "Kamu itu alarm bahagia — setiap lihat kamu, langsung melek dan semangat!"
+    ];
+
+    const btn = document.getElementById('generate');
+    const msg = document.getElementById('message');
+    const bubble = document.getElementById('bubble');
+    const card = document.getElementById('card');
+
+    function randInt(max){return Math.floor(Math.random()*max)}
+
+    function showMessage(){
+      const i = randInt(messages.length);
+      const text = messages[i];
+      msg.textContent = text;
+      bubble.textContent = '❤️ ' + ['Aww','Hehe','Yayy','Cute'][randInt(4)];
+      popConfetti();
+    }
+
+    btn.addEventListener('click', showMessage);
+
+    // Simple confetti generator
+    function popConfetti(){
+      const colors = ['#ff6b9a','#ffd166','#9ad6a3','#a0c4ff','#f7a8b8'];
+      const count = 12;
+      for(let i=0;i<count;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.background = colors[randInt(colors.length)];
+        el.style.left = (20 + Math.random()*60) + '%';
+        el.style.top = '-10px';
+        el.style.transform = 'rotate('+ (Math.random()*360) +'deg)';
+        el.style.width = (8 + Math.random()*10)+'px';
+        el.style.height = (10 + Math.random()*12)+'px';
+        el.style.borderRadius = (Math.random()>0.5?2:4) + 'px';
+        el.style.animation = 'fall ' + (1.2 + Math.random()*1.2) + 's linear forwards';
+        card.appendChild(el);
+        // remove after animation
+        setTimeout(()=>{el.remove()},2500);
+      }
+    }
+
+    // Bonus: tekan space untuk memunculkan pesan
+    window.addEventListener('keydown', e => {if(e.code==='Space'){e.preventDefault(); showMessage()}});
+  </script>
+</body>
+</html>
